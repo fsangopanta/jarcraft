@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+
 	"jarcraft/internal/config"
 
 	"jarcraft/internal/engine"
@@ -46,8 +47,8 @@ func newBuildCmd() *cobra.Command {
 				cfg,
 				overrides,
 			)
-
 			if err != nil {
+				fmt.Printf("An error ocurred during verifying java java-version")
 				return err
 			}
 

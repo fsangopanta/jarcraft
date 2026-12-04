@@ -1,11 +1,14 @@
 package engine
 
+// Package dedicated for handle engine cli
+
 import (
 	"context"
 	"fmt"
+	"path/filepath"
+
 	"jarcraft/internal/config"
 	"jarcraft/internal/javamanager"
-	"path/filepath"
 
 	"jarcraft/internal/builder"
 	"jarcraft/internal/scanner"
@@ -112,7 +115,6 @@ func (e *Engine) buildProjectsWithConfig(
 	cfg *config.Config,
 	overrides config.BuildOverrides,
 ) ([]BuildResult, error) {
-
 	if e.configuredBuild == nil {
 		return nil, fmt.Errorf("configured builder is not configured")
 	}
@@ -164,7 +166,6 @@ func (e *Engine) RunWithConfig(
 	cfg *config.Config,
 	overrides config.BuildOverrides,
 ) ([]BuildResult, error) {
-
 	projects, err := scanner.ScanWithExcludes(
 		root,
 		cfg.Scanner.Exclude,
@@ -196,7 +197,6 @@ func NewConfigured(javaConfig config.JavaConfig) *Engine {
 			project scanner.Project,
 			options config.ResolvedProjectConfig,
 		) error {
-
 			javaInstallation, err := javaManager.Resolve(options.JavaVersion)
 			if err != nil {
 				return fmt.Errorf(
