@@ -1,3 +1,4 @@
+// Package javamanager used to manage java version on diferent projects
 package javamanager
 
 import (

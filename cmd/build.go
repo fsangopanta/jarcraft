@@ -1,3 +1,4 @@
+// Package cmd  to handle cmd commandlines
 package cmd
 
 import (

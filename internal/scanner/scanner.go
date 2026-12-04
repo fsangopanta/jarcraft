@@ -1,3 +1,4 @@
+// Package scanner is used to scann java projects
 package scanner
 
 import (
@@ -72,7 +73,6 @@ func ScanWithExcludes(root string, excludes []string) ([]Project, error) {
 
 		return nil
 	})
-
 	if err != nil {
 		return nil, fmt.Errorf("scan projects: %w", err)
 	}
