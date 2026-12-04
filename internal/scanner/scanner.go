@@ -52,7 +52,7 @@ func ScanWithExcludes(root string, excludes []string) ([]Project, error) {
 			return walkErr
 		}
 
-		if entry.IsDir() && path != absolutePath {
+		if resolveIfSkipDirectory(entry.IsDir(), path, absolutePath) {
 			if shouldSkipDirectory(entry.Name(), excludedDirectories) {
 				return filepath.SkipDir
 			}
@@ -86,4 +86,12 @@ func shouldSkipDirectory(
 ) bool {
 	_, excluded := excludedDirectories[name]
 	return excluded
+}
+
+func resolveIfSkipDirectory(
+	isDir bool,
+	path string,
+	absolutePath string,
+) bool {
+	return isDir && path != absolutePath
 }

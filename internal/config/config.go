@@ -1,3 +1,4 @@
+// Package config used to define all properties such must have to read on config.yaml
 package config
 
 import (
@@ -124,7 +125,6 @@ func (c *Config) Validate() error {
 func (c *Config) ResolveProjectConfig(
 	relativePath string,
 ) ResolvedProjectConfig {
-
 	resolved := ResolvedProjectConfig{
 		SkipTests:   false,
 		JavaVersion: "",
@@ -160,7 +160,6 @@ func (c *Config) ResolveProjectConfigWithOverrides(
 	relativePath string,
 	overrides BuildOverrides,
 ) ResolvedProjectConfig {
-
 	resolved := c.ResolveProjectConfig(relativePath)
 
 	if overrides.SkipTests != nil {
